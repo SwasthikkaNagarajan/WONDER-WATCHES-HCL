@@ -1,0 +1,8 @@
+{% extends "base.html" %}{% block body %}
+<section class="hero"><div><h1>Time, made for every wrist</h1>
+<p>Watches for men, women and children.</p>
+<a class="button" href="/products">Shop watches</a></div>
+<div class="dial big" style="--dial:#0e5a63"></div></section>
+<div class="grid">{% for key, label in [("male","Men’s watches"),("female","Women’s watches"),("kids","Kids’ watches")] %}
+<a class="item" href="/products?category={{ key }}"><h2>{{ label }}</h2></a>{% endfor %}</div>
+{% endblock %}

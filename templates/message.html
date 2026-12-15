@@ -1,0 +1,6 @@
+{% extends "base.html" %}{% block body %}
+<h1>{{ "Contact us" if kind == "contact" else "Feedback" }}</h1>
+<p>{{ "Send us your question and how to reach you." if kind == "contact" else "Tell us what you think of the shop." }}</p>
+<form class="stack" method="post"><label>Name <input name="name" required maxlength="80"></label>
+<label>Message <textarea name="text" rows="5" required maxlength="1000"></textarea></label>
+<button>Send message</button></form>{% endblock %}

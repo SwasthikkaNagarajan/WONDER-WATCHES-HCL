@@ -1,0 +1,6 @@
+{% extends "base.html" %}{% block body %}
+<h1>{{ {"male":"Men’s watches","female":"Women’s watches","kids":"Kids’ watches"}.get(category,"All watches") }}</h1>
+<div class="grid">{% for id, w in watches.items() %}<article class="item">
+<div class="dial" style="--dial:{{ w[3] }}"></div><h2>{{ w[0] }}</h2><p>₹{{ w[2] }}</p>
+<form method="post" action="/cart/{{ id }}/add"><button>Add to cart</button></form>
+</article>{% endfor %}</div>{% endblock %}

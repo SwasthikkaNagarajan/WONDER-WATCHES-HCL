@@ -1,0 +1,4 @@
+{% extends "base.html" %}{% block body %}<h1>Track your order</h1>
+<form class="stack"><label>Tracking ID <input name="id" value="{{ tracking }}" required></label><button>Track order</button></form>
+{% if orders %}<table>{% for o, status in orders %}<tr><td>{{ o.product_name }}</td><td>{{ o.quantity }}</td><td>{{ status }}</td></tr>{% endfor %}</table>
+{% elif tracking %}<p>Nothing received yet for this ID. Check the ID, make sure the consumer is running, then track again.</p>{% endif %}{% endblock %}

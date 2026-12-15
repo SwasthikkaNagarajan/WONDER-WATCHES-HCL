@@ -1,0 +1,14 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>WonderWatches</title>
+<link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}"></head>
+<body><header><a class="brand" href="/">WonderWatches</a><nav>
+<a href="/products?category=male">Men</a><a href="/products?category=female">Women</a>
+<a href="/products?category=kids">Kids</a><a href="/products">All watches</a>
+<a href="/track">Track order</a><a href="/about">About us</a><a href="/contact">Contact us</a>
+<a href="/feedback">Feedback</a><a href="/cart">Cart ({{ count }})</a><a href="/admin">Admin</a>
+</nav></header><main>
+{% for m in get_flashed_messages() %}<p class="note">{{ m }}</p>{% endfor %}
+{% block body %}{% endblock %}
+</main></body></html>

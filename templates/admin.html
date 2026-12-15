@@ -1,0 +1,8 @@
+{% extends "base.html" %}{% block body %}<h1>Admin dashboard</h1>
+{% if not logged_in %}<form class="stack" method="post"><label>Password <input type="password" name="password" required></label><button>Log in</button></form>
+{% else %}<h2>{{ count }} order lines, ₹{{ revenue }} revenue</h2>
+<p>Men ₹{{ by_category.male }}, Women ₹{{ by_category.female }}, Kids ₹{{ by_category.kids }}</p>
+<h2>Recent orders</h2><table>{% for o in orders %}<tr><td>{{ o.order_id }}</td><td>{{ o.customer_name }}</td><td>{{ o.product_name }}</td><td>₹{{ o.amount }}</td></tr>{% endfor %}</table>
+<h2>Airflow sales report</h2><pre>{{ report }}</pre>
+<h2>Messages and feedback</h2>{% for m in messages %}<p><b>{{ m.name }}</b> ({{ m.kind }}): {{ m.text }}</p>{% else %}<p>No messages yet.</p>{% endfor %}
+{% endif %}{% endblock %}
